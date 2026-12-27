@@ -1,0 +1,103 @@
+/* BTS Experimental — misma paleta que BIM Timber Studio */
+:root {
+  --bg: #15191e; --panel: #1c2127; --panel2: #232930; --borde: #2f363e; --txt: #d5dbe0; --suave: #8f9aa4;
+  --acento: #e0a458; --azul: #4f8fe8; --rojo: #e66b1f; --radio: 6px;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: var(--txt);
+}
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; height: 100%; background: var(--bg); }
+button, input, select { font: inherit; color: inherit; }
+.ex-app { display: grid; grid-template: 'barra barra barra' 46px 'izq visor der' 1fr / 300px 1fr 360px; height: 100%; }
+.ex-barra { grid-area: barra; display: flex; align-items: center; gap: 16px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--borde); }
+.ex-logo { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px; white-space: nowrap; }
+.ex-logo b { color: var(--azul); font-weight: 600; }
+.ex-logo span { color: var(--acento); margin-left: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+.ex-barra-centro { display: flex; align-items: center; gap: 12px; flex: 1; justify-content: center; flex-wrap: wrap; }
+.ex-estado { color: var(--suave); font-size: 12px; white-space: nowrap; min-width: 140px; text-align: right; }
+.ex-seg { display: inline-flex; border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
+.ex-seg button { background: none; border: 0; padding: 5px 10px; cursor: pointer; color: var(--suave); }
+.ex-seg button.on { background: var(--panel2); color: var(--acento); }
+.ex-chk { display: inline-flex; align-items: center; gap: 5px; color: var(--suave); cursor: pointer; }
+.ex-btn { background: var(--panel2); border: 1px solid var(--borde); border-radius: var(--radio); padding: 6px 12px; cursor: pointer; }
+.ex-btn:hover:not(:disabled) { border-color: var(--acento); }
+.ex-btn:disabled { opacity: 0.45; cursor: default; }
+.ex-mini { margin-left: 8px; background: var(--panel2); border: 1px solid var(--borde); border-radius: 4px; padding: 1px 7px; cursor: pointer; font-size: 11px; }
+.ex-izq, .ex-der { background: var(--panel); overflow-y: auto; }
+.ex-izq { grid-area: izq; border-right: 1px solid var(--borde); padding: 6px 12px 24px; }
+.ex-der { grid-area: der; border-left: 1px solid var(--borde); display: flex; flex-direction: column; }
+.ex-izq section { border-bottom: 1px solid var(--borde); padding: 10px 0; }
+h4 { margin: 4px 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--suave); }
+h3 { margin: 6px 0 8px; font-size: 15px; }
+.ex-fam { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.ex-fam button, .ex-estr button { background: none; border: 1px solid var(--borde); border-radius: 12px; padding: 3px 9px; cursor: pointer; color: var(--suave); font-size: 12px; }
+.ex-fam button.on, .ex-estr button.on { border-color: var(--acento); color: var(--acento); background: #e0a45814; }
+.ex-lista { display: flex; flex-direction: column; gap: 2px; }
+.ex-lista button { text-align: left; background: none; border: 0; border-radius: var(--radio); padding: 6px 8px; cursor: pointer; }
+.ex-lista button:hover { background: var(--panel2); }
+.ex-lista button.on { background: var(--panel2); color: var(--acento); box-shadow: inset 3px 0 0 var(--acento); }
+.ex-estr { display: flex; flex-wrap: wrap; gap: 4px; }
+.ex-param { display: grid; grid-template-columns: 1fr 92px 64px 16px; align-items: center; gap: 6px; margin: 5px 0; }
+.ex-param > span { grid-column: 1 / -1; color: var(--suave); font-size: 12px; }
+.ex-param input[type='range'] { grid-column: 1 / 3; width: 100%; accent-color: var(--acento); }
+.ex-param input[type='number'], .ex-param select { background: var(--bg); border: 1px solid var(--borde); border-radius: 4px; padding: 3px 6px; width: 100%; min-width: 0; }
+.ex-param em { color: var(--suave); font-style: normal; font-size: 11px; }
+.ex-num { grid-template-columns: 1fr 110px; }
+.ex-num > span { grid-column: 1; }
+.ex-sel { grid-template-columns: 1fr 150px; }
+.ex-sel > span { grid-column: 1; }
+.ex-visor { grid-area: visor; position: relative; overflow: hidden; min-width: 0; }
+.ex-visor canvas { display: block; }
+.ex-error { position: absolute; top: 12px; left: 12px; right: 12px; background: #3a1d1d; border: 1px solid #7a3b3b; color: #f2b8b8; padding: 8px 12px; border-radius: var(--radio); z-index: 2; }
+.ex-leyenda { position: absolute; left: 14px; bottom: 14px; width: 300px; background: #15191ecc; border: 1px solid var(--borde); border-radius: var(--radio); padding: 8px 10px; }
+.ex-leyenda-g { height: 10px; border-radius: 3px; }
+.ex-leyenda-t { display: flex; justify-content: space-between; font-size: 11px; color: var(--suave); margin-top: 4px; }
+.ex-tabs { display: flex; border-bottom: 1px solid var(--borde); flex-wrap: wrap; }
+.ex-tabs button { flex: 1; background: none; border: 0; padding: 10px 4px; cursor: pointer; color: var(--suave); font-size: 12px; border-bottom: 2px solid transparent; }
+.ex-tabs button.on { color: var(--acento); border-bottom-color: var(--acento); }
+.ex-panel { padding: 12px 14px 30px; overflow-y: auto; flex: 1; }
+.ex-panel p { line-height: 1.5; margin: 6px 0; }
+.ex-curv { color: var(--acento); }
+.ex-lectura { background: var(--panel2); border-radius: var(--radio); padding: 8px 10px; }
+.ex-nota { color: var(--suave); font-size: 12px; }
+.ex-aviso { border-left: 3px solid var(--acento); padding-left: 8px; color: var(--txt); }
+.ex-barra-k { display: flex; height: 12px; border-radius: 3px; overflow: hidden; margin-top: 10px; background: var(--bg); }
+.ex-barra-k-et { display: flex; justify-content: space-between; font-size: 11px; color: var(--suave); margin-top: 3px; }
+.ex-tabla { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+.ex-tabla td, .ex-tabla th { padding: 4px 6px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+.ex-tabla th { color: var(--suave); font-weight: 500; }
+.ex-tabla td:first-child { color: var(--suave); }
+.ex-planchas { display: grid; gap: 12px; }
+.ex-planchas figure { margin: 0; }
+.ex-planchas svg { width: 100%; height: auto; display: block; border-radius: 4px; }
+.ex-planchas figcaption { font-size: 11px; color: var(--suave); margin-top: 4px; display: flex; align-items: center; }
+.ex-exportar { display: flex; flex-direction: column; gap: 8px; }
+.ex-file { position: relative; text-align: center; }
+.ex-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ex-def h3 { margin-top: 16px; font-size: 14px; color: var(--acento); }
+@media (max-width: 1100px) {
+  .ex-app { grid-template: 'barra' auto 'visor' 55vh 'izq' auto 'der' auto / 1fr; height: auto; }
+  .ex-barra { flex-wrap: wrap; padding: 8px; }
+  .ex-izq, .ex-der { border: 0; overflow: visible; }
+}
+.ex-modos { display: flex; margin: 8px 0 4px; }
+.ex-modos button { flex: 1; }
+.ex-setas { display: flex; flex-direction: column; gap: 3px; }
+.ex-setas-fila { display: grid; grid-template-columns: 16px repeat(6, minmax(0, 1fr)) 22px; gap: 3px; align-items: center; }
+.ex-setas-fila input, .ex-grilla input { width: 100%; min-width: 0; background: var(--bg); border: 1px solid var(--borde); border-radius: 3px; padding: 2px 3px; font-size: 11px; }
+.ex-setas-cab span { font-size: 10px; color: var(--suave); text-align: center; }
+.ex-setas-fila > span:first-child { font-size: 10px; color: var(--suave); }
+.ex-setas .ex-btn { margin-top: 6px; }
+.ex-grilla { display: grid; gap: 3px; }
+.ex-grilla-bt { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.ex-grilla-bt .ex-mini { margin-left: 0; }
+.ex-pegar { width: 100%; background: var(--bg); border: 1px solid var(--borde); border-radius: var(--radio); padding: 8px; font: 12px ui-monospace, Menlo, monospace; color: var(--txt); resize: vertical; }
+.ex-logo i { font-style: normal; color: var(--suave); font-size: 11px; margin-left: 4px; }
+.ex-seg button:disabled { opacity: 0.35; cursor: default; }
+.ex-avance { position: relative; display: inline-block; padding: 3px 10px; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; color: var(--txt); }
+.ex-avance i { position: absolute; inset: 0 auto 0 0; background: #e0a45833; transition: width 0.3s; z-index: 0; }
+.ex-ok { color: #8fd18f; }
+.ex-alerta { color: #f0b070; }
+.ex-montaje { margin-top: 10px; background: #fff; border-radius: 4px; overflow: hidden; }
+.ex-montaje svg { width: 100%; height: auto; display: block; }
+.ex-nuevo { margin-top: 10px; width: 100%; }
+@media (prefers-reduced-motion: reduce) { .ex-avance i { transition: none; } }
